@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+
+const cvBackend = '/cv/luis-bertel-cv-backend.pdf';
+const cvDocente = '/cv/luis-bertel-cv-docente.pdf';
+const correo = 'contacto@luisbertel.dev';
+const linkedin = 'https://www.linkedin.com/in/luis-bertel';
+
+const trayectoria = [
+  { fecha: '2025 – 2026', cargo: 'Fundador · Desarrollador full stack', lugar: 'Emprendimiento propio — SaaS de planificación de turnos' },
+  { fecha: '2023 – 2024', cargo: 'Desarrollador Backend Senior · Líder técnico', lugar: 'Banco de Crédito del Perú (BCP)' },
+  { fecha: '2023', cargo: 'Desarrollador Backend Senior', lugar: 'Sofka Technologies — Cliente: SURA' },
+  { fecha: '2021 – 2023', cargo: 'Desarrollador Backend Senior', lugar: 'TODO1 Services' },
+  { fecha: '2018 – 2021', cargo: 'Desarrollador Full Stack', lugar: 'Personal Soft' },
+  { fecha: '2011 – 2017', cargo: 'Docente catedrático', lugar: 'Universidad de Caldas' },
+  { fecha: '2000 – 2017', cargo: 'Docente investigador', lugar: 'Universidad de Manizales' },
+];
+
+const publicaciones = [
+  {
+    titulo: 'Towards a Linked Open Data Model for Coffee Functional Relationships',
+    fuente: 'Advances in Computational Biology, Springer, 2014',
+    url: 'https://link.springer.com/chapter/10.1007/978-3-319-01568-2_18',
+  },
+  {
+    titulo: 'Search Functional Annotations Genetic Relationships of Coffee through Bio2RDF',
+    fuente: 'PACBB, Springer, 2013',
+    url: 'https://link.springer.com/chapter/10.1007/978-3-319-00578-2_7',
+  },
+  {
+    titulo: 'Coffee Transcriptome Visualization Based on Functional Relationships among Gene Annotations',
+    fuente: 'AISC 154, Springer, 2012',
+    url: 'https://link.springer.com/chapter/10.1007/978-3-642-28839-5_32',
+  },
+];
+
+const articulos = [
+  {
+    titulo: '¿Para quién escribimos código? Cómo el código limpio nos ayuda a purgar el karma de desarrollador',
+    fuente: 'LinkedIn',
+    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7170955702549614592/',
+  },
+  {
+    titulo: 'I want my Anime portal: from ontologies to Linked Open Data',
+    fuente: 'Blog de Personal Soft',
+    url: 'https://personalsoft.com/i-want-my-anime-portal-from-ontologies-to-linked-open-data/',
+  },
+  {
+    titulo: 'Cuentos de oficina: los suspiros de "ToDo"',
+    fuente: 'LinkedIn',
+    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7183097802602745856/',
+  },
+];
+
+const cvlac = 'https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000299855';
+---
+
+<Base
+  title="Luis Bertel — Desarrollador Backend Senior y docente universitario"
+  description="Desarrollador backend senior Java y Spring Boot con experiencia en banca y seguros en LATAM, y docente universitario con más de 17 años de experiencia. Medellín, Colombia."
+>
+  <header class="hero">
+    <div class="contenedor">
+      <p class="saludo">Medellín, Colombia</p>
+      <h1>Luis Bertel</h1>
+      <p class="cargos">Desarrollador Backend Senior <span aria-hidden="true">·</span> Docente universitario</p>
+      <p class="lema">Construyo software backend y enseño a construirlo.</p>
+      <p class="intro">
+        Más de 15 años desarrollando en Java, los últimos 7 en sistemas de alta concurrencia para banca y seguros
+        en LATAM, y más de 17 años formando estudiantes en universidades, programas MinTIC y bootcamps. Ingeniero
+        Electricista y magíster en Gestión y Desarrollo de Proyectos de Software.
+      </p>
+      <div class="acciones">
+        <a class="boton principal" href={cvBackend} download>CV Backend (PDF)</a>
+        <a class="boton" href={cvDocente} download>CV Docente (PDF)</a>
+        <a class="boton texto" href={`mailto:${correo}`}>Escríbeme</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section aria-labelledby="perfiles">
+      <h2 id="perfiles">Dos perfiles, una misma práctica</h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <h3>Desarrollo backend</h3>
+          <ul>
+            <li>Mantuve y evolucioné 24 microservicios de pagos y transferencias en el Banco de Crédito del Perú, desplegados en Azure Kubernetes Service.</li>
+            <li>Integré SAP con Oracle Health Insurance para los procesos de siniestros y pólizas de SURA, con Spring Boot y RabbitMQ.</li>
+            <li>Diseñé la integración con la pasarela de pagos y las APIs REST de la fintech Págalo, con arquitectura hexagonal y DDD.</li>
+            <li>Construí en solitario un SaaS de planificación de turnos con Spring Boot, Angular, Timefold y AWS.</li>
+          </ul>
+          <ul class="etiquetas" aria-label="Tecnologías">
+            <li>Java</li><li>Spring Boot</li><li>Microservicios</li><li>Kubernetes</li><li>Azure</li><li>AWS</li><li>PostgreSQL</li><li>RabbitMQ</li>
+          </ul>
+          <a class="enlace-cv" href={cvBackend} download>Descargar CV Backend →</a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Docencia e investigación</h3>
+          <ul>
+            <li>Más de 500 estudiantes en la Universidad de Manizales, la Universidad de Caldas, MinTIC, la I. U. Salazar y Herrera y el bootcamp Estud-IA de Cymetria.</li>
+            <li>Diseñé las líneas de profundización en Desarrollo de Software e Inteligencia Computacional.</li>
+            <li>Par evaluador del CNA en la acreditación de alta calidad de un programa de pregrado (2017).</li>
+            <li>Publicaciones en Springer sobre bioinformática y Linked Open Data.</li>
+          </ul>
+          <ul class="etiquetas" aria-label="Áreas">
+            <li>Programación</li><li>Estructuras de datos</li><li>Arquitectura de software</li><li>Bases de datos</li><li>Sistemas operativos</li><li>Cálculo</li>
+          </ul>
+          <a class="enlace-cv" href={cvDocente} download>Descargar CV Docente →</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="trayectoria">
+      <h2 id="trayectoria">Trayectoria</h2>
+      <ol class="linea">
+        {trayectoria.map((t) => (
+          <li>
+            <span class="fecha">{t.fecha}</span>
+            <span class="detalle"><strong>{t.cargo}</strong> — {t.lugar}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="publicaciones">
+      <h2 id="publicaciones">Publicaciones y artículos</h2>
+      <h3>Capítulos de libro (Springer)</h3>
+      <ul class="lista-enlaces">
+        {publicaciones.map((p) => (
+          <li><a href={p.url} rel="noopener" target="_blank">{p.titulo}</a> <span class="fuente">{p.fuente}</span></li>
+        ))}
+      </ul>
+      <h3>Artículos</h3>
+      <ul class="lista-enlaces">
+        {articulos.map((a) => (
+          <li><a href={a.url} rel="noopener" target="_blank">{a.titulo}</a> <span class="fuente">{a.fuente}</span></li>
+        ))}
+      </ul>
+      <p class="nota">Producción académica completa en el <a href={cvlac} rel="noopener" target="_blank">CvLAC de Minciencias</a>.</p>
+    </section>
+
+    <section aria-labelledby="contacto" class="contacto">
+      <h2 id="contacto">Contacto</h2>
+      <p>Busco oportunidades como desarrollador backend senior y como docente universitario, en Colombia o en remoto.</p>
+      <ul class="lista-contacto">
+        <li><a href={`mailto:${correo}`}>{correo}</a></li>
+        <li><a href={linkedin} rel="noopener" target="_blank">linkedin.com/in/luis-bertel</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    <p>© {new Date().getFullYear()} Luis Bertel</p>
+  </footer>
+</Base>

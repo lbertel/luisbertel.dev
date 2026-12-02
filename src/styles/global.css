@@ -1,0 +1,268 @@
+:root {
+  --acento: #1f4e79;
+  --acento-suave: #e8eff6;
+  --texto: #1d2430;
+  --texto-suave: #556070;
+  --fondo: #ffffff;
+  --fondo-alt: #f6f8fa;
+  --borde: #dde3ea;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --acento: #7fb3e3;
+    --acento-suave: #1b2c3d;
+    --texto: #e6ebf1;
+    --texto-suave: #a4afbd;
+    --fondo: #10151b;
+    --fondo-alt: #161d25;
+    --borde: #2a3440;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--acento);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.contenedor {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Encabezado */
+.hero {
+  background: var(--fondo-alt);
+  border-bottom: 1px solid var(--borde);
+  padding: 4.5rem 0 3.5rem;
+}
+
+.saludo {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--acento);
+}
+
+.cargos {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lema {
+  margin: 1.5rem 0 0;
+  font-size: 1.35rem;
+}
+
+.intro {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--texto-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--acento);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton.principal {
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+.boton.texto {
+  border-color: transparent;
+}
+
+.boton:hover {
+  background: var(--acento-suave);
+}
+
+.boton.principal:hover {
+  opacity: 0.9;
+  background: var(--acento);
+}
+
+/* Secciones */
+main section {
+  padding: 3rem 0 0;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  color: var(--acento);
+}
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo);
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+}
+
+.tarjeta > ul:first-of-type {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.tarjeta > ul:first-of-type li + li {
+  margin-top: 0.5rem;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+}
+
+.etiquetas li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.enlace-cv {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* Trayectoria */
+.linea {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--borde);
+}
+
+.linea li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+}
+
+.fecha {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .linea li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Publicaciones */
+.lista-enlaces {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.lista-enlaces li + li {
+  margin-top: 0.5rem;
+}
+
+.fuente {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.nota {
+  margin-top: 1.5rem;
+  color: var(--texto-suave);
+}
+
+/* Contacto */
+.lista-contacto {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.pie {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.pie p {
+  margin: 0;
+}

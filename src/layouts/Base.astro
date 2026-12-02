@@ -1,0 +1,53 @@
+---
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/source-sans-3/latin-700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Luis Bertel',
+  url: 'https://luisbertel.dev',
+  jobTitle: ['Desarrollador Backend Senior', 'Docente universitario'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressCountry: 'CO' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de Colombia' },
+    { '@type': 'CollegeOrUniversity', name: 'Universidad Autónoma de Manizales' },
+  ],
+  sameAs: ['https://www.linkedin.com/in/luis-bertel'],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1F4E79" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
