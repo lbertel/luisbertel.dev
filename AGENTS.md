@@ -6,7 +6,7 @@ Responde siempre en **español**. Sitio personal de Luis Bertel (Astro, estátic
 
 1. **Nunca inventes datos.** El contenido sale del CV ya revisado (`../cv/`, ver `../cv/AGENTS.md`). Cualquier
    dato nuevo se confirma con Luis antes de publicarlo.
-2. **Repositorio público:** nunca copies aquí `cuestionario.md`, el CvLAC, `linkedin.md` ni las notas privadas
+2. **Repositorio público:** nunca copies aquí `fuentes/` (cuestionario y CvLAC), `linkedin/` ni `notas/`
    de `../cv`. Solo los PDF públicos generados con `npm run cv`.
 3. Los PDF públicos **no llevan teléfono** (`--input publico=true`); el script lo verifica.
 4. Solo español por ahora; la versión en inglés llegará con el CV en inglés.
