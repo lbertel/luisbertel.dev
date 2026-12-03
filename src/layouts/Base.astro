@@ -7,9 +7,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  tipo?: 'profile' | 'article';
 }
 
-const { title, description } = Astro.props;
+const { title, description, tipo = 'profile' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const persona = {
@@ -38,7 +39,7 @@ const persona = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#1F4E79" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

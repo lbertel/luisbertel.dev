@@ -23,3 +23,9 @@ astro dev --background
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
 Documentación de Astro: https://docs.astro.build
+
+## Cuentos de oficina
+
+`src/content/cuentos/*.md` (colección en `src/content.config.ts`, páginas en `src/pages/cuentos/`). Son textos de Luis:
+publícalos tal como los escribió y no corrijas su redacción sin preguntarle. "¿Por qué renuncié?" (`../cuentos/`) **no va
+en el sitio** por decisión suya (2026-12-03).

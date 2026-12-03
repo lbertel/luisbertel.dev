@@ -38,8 +38,8 @@ const publicaciones = [
 const articulos = [
   {
     titulo: '¿Para quién escribimos código? Cómo el código limpio nos ayuda a purgar el karma de desarrollador',
-    fuente: 'LinkedIn',
-    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7170955702549614592/',
+    fuente: 'Cuentos de oficina',
+    url: '/cuentos/para-quien-escribimos-codigo/',
   },
   {
     titulo: 'I want my Anime portal: from ontologies to Linked Open Data',
@@ -48,8 +48,8 @@ const articulos = [
   },
   {
     titulo: 'Cuentos de oficina: los suspiros de "ToDo"',
-    fuente: 'LinkedIn',
-    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7183097802602745856/',
+    fuente: 'Cuentos de oficina',
+    url: '/cuentos/suspiros-de-todo/',
   },
 ];
 
@@ -136,9 +136,10 @@ const cvlac = 'https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurr
       <h3>Artículos</h3>
       <ul class="lista-enlaces">
         {articulos.map((a) => (
-          <li><a href={a.url} rel="noopener" target="_blank">{a.titulo}</a> <span class="fuente">{a.fuente}</span></li>
+          <li><a href={a.url} {...(a.url.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})}>{a.titulo}</a> <span class="fuente">{a.fuente}</span></li>
         ))}
       </ul>
+      <p class="nota">Todas mis historias del oficio, en <a href="/cuentos/">Cuentos de oficina</a>.</p>
       <p class="nota">Producción académica completa en el <a href={cvlac} rel="noopener" target="_blank">CvLAC de Minciencias</a>.</p>
     </section>
 

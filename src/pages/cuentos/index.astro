@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fechaLarga } from '../../lib/fechas';
+
+const cuentos = (await getCollection('cuentos')).sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+---
+
+<Base
+  title="Cuentos de oficina — Luis Bertel"
+  description="Historias del oficio de desarrollar software, contadas con humor por Luis Bertel."
+>
+  <header class="cabecera-simple">
+    <div class="contenedor">
+      <a class="volver" href="/">← Luis Bertel</a>
+      <h1>Cuentos de oficina</h1>
+      <p class="intro">Historias del oficio de desarrollar software, contadas con humor.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <ul class="lista-cuentos">
+      {cuentos.map((c) => (
+        <li>
+          <a href={`/cuentos/${c.id}/`}><strong>{c.data.titulo}</strong></a>
+          {c.data.subtitulo && <span class="subtitulo">{c.data.subtitulo}</span>}
+          <p>{c.data.resumen}</p>
+          <time class="fuente" datetime={c.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(c.data.fecha)}</time>
+        </li>
+      ))}
+    </ul>
+  </main>
+
+  <footer class="contenedor pie">
+    <p>© {new Date().getFullYear()} Luis Bertel</p>
+  </footer>
+</Base>

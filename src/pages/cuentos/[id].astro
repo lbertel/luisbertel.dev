@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fechaLarga } from '../../lib/fechas';
+
+export async function getStaticPaths() {
+  const cuentos = await getCollection('cuentos');
+  return cuentos.map((cuento) => ({ params: { id: cuento.id }, props: { cuento } }));
+}
+
+const { cuento } = Astro.props;
+const { Content } = await render(cuento);
+const { titulo, subtitulo, resumen, fecha, original } = cuento.data;
+---
+
+<Base title={`${titulo} — Cuentos de oficina`} description={resumen} tipo="article">
+  <header class="cabecera-simple">
+    <div class="contenedor">
+      <a class="volver" href="/cuentos/">← Cuentos de oficina</a>
+      <h1>{titulo}</h1>
+      {subtitulo && <p class="intro">{subtitulo}</p>}
+      <p class="fuente">
+        Luis Bertel · <time datetime={fecha.toISOString().slice(0, 10)}>{fechaLarga(fecha)}</time>
+        {original && <> · <a href={original} rel="noopener" target="_blank">publicado originalmente en LinkedIn</a></>}
+      </p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <article class="prosa">
+      <Content />
+    </article>
+    <p class="nota"><a href="/cuentos/">← Más cuentos de oficina</a></p>
+  </main>
+
+  <footer class="contenedor pie">
+    <p>© {new Date().getFullYear()} Luis Bertel</p>
+  </footer>
+</Base>

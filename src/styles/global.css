@@ -266,3 +266,72 @@ h3 {
 .pie p {
   margin: 0;
 }
+
+/* Cuentos de oficina */
+.cabecera-simple {
+  background: var(--fondo-alt);
+  border-bottom: 1px solid var(--borde);
+  padding: 2.5rem 0 2rem;
+}
+
+.cabecera-simple h1 {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.volver {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista-cuentos {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+}
+
+.lista-cuentos li + li {
+  margin-top: 2rem;
+}
+
+.lista-cuentos a {
+  font-size: 1.25rem;
+}
+
+.lista-cuentos p {
+  margin: 0.4rem 0 0.2rem;
+}
+
+.subtitulo {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.prosa {
+  max-width: 42rem;
+  padding-top: 2.5rem;
+}
+
+.prosa p,
+.prosa li {
+  margin: 0 0 1.1rem;
+}
+
+.prosa img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 8px;
+}
+
+.prosa pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.prosa code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
