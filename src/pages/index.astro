@@ -37,19 +37,9 @@ const publicaciones = [
 
 const articulos = [
   {
-    titulo: '¿Para quién escribimos código? Cómo el código limpio nos ayuda a purgar el karma de desarrollador',
-    fuente: 'Cuentos de oficina',
-    url: '/cuentos/para-quien-escribimos-codigo/',
-  },
-  {
     titulo: 'I want my Anime portal: from ontologies to Linked Open Data',
     fuente: 'Blog de Personal Soft',
     url: 'https://personalsoft.com/i-want-my-anime-portal-from-ontologies-to-linked-open-data/',
-  },
-  {
-    titulo: 'Cuentos de oficina: los suspiros de "ToDo"',
-    fuente: 'Cuentos de oficina',
-    url: '/cuentos/suspiros-de-todo/',
   },
 ];
 
@@ -136,10 +126,10 @@ const cvlac = 'https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurr
       <h3>Artículos</h3>
       <ul class="lista-enlaces">
         {articulos.map((a) => (
-          <li><a href={a.url} {...(a.url.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})}>{a.titulo}</a> <span class="fuente">{a.fuente}</span></li>
+          <li><a href={a.url} rel="noopener" target="_blank">{a.titulo}</a> <span class="fuente">{a.fuente}</span></li>
         ))}
       </ul>
-      <p class="nota">Todas mis historias del oficio, en <a href="/cuentos/">Cuentos de oficina</a>.</p>
+      <p class="nota">Y, en otro tono, historias del oficio contadas con humor: <a href="/cuentos/">Cuentos de oficina</a>.</p>
       <p class="nota">Producción académica completa en el <a href={cvlac} rel="noopener" target="_blank">CvLAC de Minciencias</a>.</p>
     </section>
 
